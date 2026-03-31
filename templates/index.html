@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File Organizer – IA Local</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+  <h1>&#128281; File Organizer</h1>
+  <span id="status-badge" class="badge idle">Aguardando</span>
+</header>
+
+<main>
+
+  <!-- ── Coluna Esquerda ───────────────────────────────────────────────── -->
+  <section class="panel" id="config-panel">
+
+    <div class="card">
+      <h2>&#128193; Diretórios</h2>
+      <label>Origem (drive_download)
+        <input id="source-dir" type="text" value="{{ default_source }}" placeholder="/Users/seu-usuario/drive_download">
+      </label>
+      <label>Destino
+        <input id="dest-dir" type="text" value="{{ default_dest }}" placeholder="/Users/seu-usuario/drive_organized">
+      </label>
+      <button id="btn-scan" class="btn secondary">&#128269; Escanear origem</button>
+    </div>
+
+    <div class="card">
+      <h2>&#127968; Nova Estrutura de Pastas</h2>
+      <p class="hint">Use indentação (2 ou 4 espaços) para subpastas.</p>
+      <textarea id="folder-structure" rows="14" placeholder="Escritório de Projetos
+  Projetos Ativos
+  Projetos Concluídos
+Financeiro
+  Contas a Pagar
+  Contas a Receber
+Marketing
+  Campanhas
+  Materiais Gráficos
+Indefinidos"></textarea>
+      <button id="btn-parse" class="btn secondary">&#128203; Validar estrutura</button>
+      <div id="parse-result" class="parse-result hidden"></div>
+    </div>
+
+    <button id="btn-start" class="btn primary" disabled>&#9654;&#65039; Iniciar Organização</button>
+
+  </section>
+
+  <!-- ── Coluna Direita ────────────────────────────────────────────────── -->
+  <section class="panel" id="right-panel">
+
+    <div class="card" id="tree-card">
+      <h2>&#128196; Árvore de Arquivos
+        <span id="file-count" class="badge idle"></span>
+      </h2>
+      <div id="file-tree" class="tree-view">
+        <em class="muted">Escaneie um diretório para visualizar.</em>
+      </div>
+    </div>
+
+    <div class="card" id="log-card">
+      <h2>
+        &#128200; Log em Tempo Real
+        <button id="btn-clear-log" class="btn tiny" title="Limpar log">&#128465;</button>
+      </h2>
+      <div id="log-container">
+        <div class="log-entry muted">Aguardando início do pipeline…</div>
+      </div>
+    </div>
+
+    <div id="stats-bar" class="stats-bar hidden">
+      <span>&#128230; Rule-based: <b id="s-rule">0</b></span>
+      <span>&#129302; IA Texto: <b id="s-text">0</b></span>
+      <span>&#128247; IA Imagem: <b id="s-img">0</b></span>
+      <span>&#10067; Indefinidos: <b id="s-indef">0</b></span>
+      <span>&#10060; Erros: <b id="s-err">0</b></span>
+    </div>
+
+  </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
